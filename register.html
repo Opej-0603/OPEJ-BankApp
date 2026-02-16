@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register - FinBank</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #5B21B6;
+            --secondary: #7C3AED;
+            --accent: #06B6D4;
+            --dark: #1F2937;
+            --light: #F9FAFB;
+            --border: #E5E7EB;
+            --danger: #EF4444;
+            --success: #10B981;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            min-height: 100vh;
+            padding: 2rem 0;
+        }
+
+        .register-container {
+            background: white;
+            border-radius: 1rem;
+            box-shadow: 0 20px 60px rgba(91, 33, 182, 0.3);
+            max-width: 500px;
+            margin: 0 auto;
+            padding: 3rem;
+        }
+
+        .register-header {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .register-header h1 {
+            color: var(--primary);
+            font-weight: 800;
+            font-size: 1.75rem;
+        }
+
+        .register-header p {
+            color: #6B7280;
+            margin-top: 0.5rem;
+        }
+
+        .form-label {
+            color: var(--primary);
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            margin-top: 1rem;
+        }
+
+        .form-control {
+            border: 1px solid var(--border);
+            border-radius: 0.5rem;
+            padding: 0.75rem;
+            font-size: 1rem;
+        }
+
+        .form-control:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(91, 33, 182, 0.1);
+        }
+
+        .password-requirements {
+            background: var(--light);
+            padding: 1rem;
+            border-radius: 0.5rem;
+            margin-top: 1rem;
+            font-size: 0.85rem;
+            color: #6B7280;
+        }
+
+        .password-requirement {
+            margin: 0.5rem 0;
+        }
+
+        .requirement-check {
+            display: inline-block;
+            margin-right: 0.5rem;
+        }
+
+        .requirement-check.met {
+            color: var(--success);
+        }
+
+        .requirement-check.unmet {
+            color: #D1D5DB;
+        }
+
+        .form-check-label {
+            color: #6B7280;
+            font-size: 0.85rem;
+            margin-bottom: 0;
+        }
+
+        .register-btn {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            color: white;
+            border: none;
+            padding: 0.75rem;
+            font-weight: 600;
+            border-radius: 0.5rem;
+            cursor: pointer;
+            margin-top: 1.5rem;
+            width: 100%;
+            transition: all 0.3s;
+        }
+
+        .register-btn:hover:not(:disabled) {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(91, 33, 182, 0.3);
+        }
+
+        .register-btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .login-link {
+            text-align: center;
+            margin-top: 1.5rem;
+            color: #6B7280;
+            font-size: 0.9rem;
+        }
+
+        .login-link a {
+            color: var(--primary);
+            font-weight: 600;
+            text-decoration: none;
+        }
+
+        .login-link a:hover {
+            text-decoration: underline;
+        }
+
+        .error-alert,
+        .success-alert {
+            padding: 1rem;
+            border-radius: 0.5rem;
+            margin-bottom: 1.5rem;
+            border-left: 4px solid;
+            display: none;
+        }
+
+        .error-alert {
+            background-color: rgba(239, 68, 68, 0.1);
+            color: var(--danger);
+            border-color: var(--danger);
+        }
+
+        .success-alert {
+            background-color: rgba(16, 185, 129, 0.1);
+            color: var(--success);
+            border-color: var(--success);
+        }
+
+        .form-row {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .form-row > div {
+            flex: 1;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="register-container">
+            <!-- Header -->
+            <div class="register-header">
+                <div style="font-size: 2rem; margin-bottom: 1rem;">💳</div>
+                <h1>Create Account</h1>
+                <p>Join FinBank and manage your finances smarter</p>
+            </div>
+
+            <!-- Alerts -->
+            <div class="error-alert" id="errorAlert"></div>
+            <div class="success-alert" id="successAlert">
+                ✓ Account created successfully! Redirecting to login...
+            </div>
+
+            <!-- Registration Form -->
+            <form id="registerForm">
+                <div class="form-row">
+                    <div>
+                        <label class="form-label">First Name *</label>
+                        <input type="text" class="form-control" id="firstName" placeholder="John" required>
+                    </div>
+                    <div>
+                        <label class="form-label">Last Name *</label>
+                        <input type="text" class="form-control" id="lastName" placeholder="Doe" required>
+                    </div>
+                </div>
+
+                <div>
+                    <label class="form-label">Email Address *</label>
+                    <input type="email" class="form-control" id="email" placeholder="john@example.com" required>
+                </div>
+
+                <div>
+                    <label class="form-label">Phone Number *</label>
+                    <input type="tel" class="form-control" id="phone" placeholder="+1 (555) 123-4567" required>
+                </div>
+
+                <div>
+                    <label class="form-label">Date of Birth *</label>
+                    <input type="date" class="form-control" id="dob" required>
+                </div>
+
+                <div>
+                    <label class="form-label">Password *</label>
+                    <input type="password" class="form-control" id="password" placeholder="••••••••" required>
+                    <div class="password-requirements">
+                        <div class="password-requirement">
+                            <span class="requirement-check unmet" id="check-length">✓</span>
+                            At least 8 characters
+                        </div>
+                        <div class="password-requirement">
+                            <span class="requirement-check unmet" id="check-upper">✓</span>
+                            One uppercase letter
+                        </div>
+                        <div class="password-requirement">
+                            <span class="requirement-check unmet" id="check-lower">✓</span>
+                            One lowercase letter
+                        </div>
+                        <div class="password-requirement">
+                            <span class="requirement-check unmet" id="check-number">✓</span>
+                            One number
+                        </div>
+                        <div class="password-requirement">
+                            <span class="requirement-check unmet" id="check-special">✓</span>
+                            One special character (!@#$%)
+                        </div>
+                    </div>
+                </div>
+
+                <div>
+                    <label class="form-label">Confirm Password *</label>
+                    <input type="password" class="form-control" id="confirmPassword" placeholder="••••••••" required>
+                </div>
+
+                <div class="form-check mt-3">
+                    <input class="form-check-input" type="checkbox" id="terms" required>
+                    <label class="form-check-label" for="terms">
+                        I agree to the <a href="#" style="color: var(--primary);">Terms of Service</a> and <a href="#" style="color: var(--primary);">Privacy Policy</a>
+                    </label>
+                </div>
+
+                <div class="form-check">
+                    <input class="form-check-input" type="checkbox" id="newsletter">
+                    <label class="form-check-label" for="newsletter">
+                        I'd like to receive updates and promotions
+                    </label>
+                </div>
+
+                <button type="submit" class="register-btn">Create My Account</button>
+            </form>
+
+            <div class="login-link">
+                Already have an account? <a href="login.html">Sign in here</a>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="banking-utils.js"></script>
+    <script>
+        const passwordInput = document.getElementById('password');
+        const checks = {
+            'check-length': /^.{8,}$/,
+            'check-upper': /[A-Z]/,
+            'check-lower': /[a-z]/,
+            'check-number': /[0-9]/,
+            'check-special': /[!@#$%^&*]/
+        };
+
+        // Password validation on input
+        passwordInput.addEventListener('input', function() {
+            Object.keys(checks).forEach(checkId => {
+                const element = document.getElementById(checkId);
+                const isValid = checks[checkId].test(this.value);
+                if (isValid) {
+                    element.classList.remove('unmet');
+                    element.classList.add('met');
+                } else {
+                    element.classList.remove('met');
+                    element.classList.add('unmet');
+                }
+            });
+        });
+
+        document.getElementById('registerForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+
+            const errorAlert = document.getElementById('errorAlert');
+            const successAlert = document.getElementById('successAlert');
+
+            // Reset alerts
+            errorAlert.style.display = 'none';
+            successAlert.style.display = 'none';
+
+            // Validate passwords match
+            const password = document.getElementById('password').value;
+            const confirmPassword = document.getElementById('confirmPassword').value;
+
+            if (password !== confirmPassword) {
+                errorAlert.textContent = '❌ Passwords do not match. Please try again.';
+                errorAlert.style.display = 'block';
+                return;
+            }
+
+            // Validate password strength
+            let passwordStrong = true;
+            Object.values(checks).forEach(check => {
+                if (!check.test(password)) {
+                    passwordStrong = false;
+                }
+            });
+
+            if (!passwordStrong) {
+                errorAlert.textContent = '❌ Password does not meet all requirements.';
+                errorAlert.style.display = 'block';
+                return;
+            }
+
+            // Validate terms
+            if (!document.getElementById('terms').checked) {
+                errorAlert.textContent = '❌ You must agree to the Terms of Service and Privacy Policy.';
+                errorAlert.style.display = 'block';
+                return;
+            }
+
+            // Register user using banking system
+            const result = BankingSystem.registerUser(
+                document.getElementById('firstName').value,
+                document.getElementById('lastName').value,
+                document.getElementById('email').value,
+                document.getElementById('phone').value,
+                password
+            );
+
+            if (!result.success) {
+                errorAlert.textContent = '❌ ' + result.message;
+                errorAlert.style.display = 'block';
+                return;
+            }
+
+            // Show success message
+            successAlert.style.display = 'block';
+
+            // Redirect after 2 seconds
+            setTimeout(() => {
+                window.location.href = 'login.html';
+            }, 2000);
+        });
+
+        // Check if already logged in
+        if (BankingSystem.isLoggedIn()) {
+            const session = BankingSystem.getSession();
+            if (session.role === 'admin') {
+                window.location.href = 'admin-dashboard.html';
+            } else {
+                window.location.href = 'dashboard.html';
+            }
+        }
+    </script>
+</body>
+</html>

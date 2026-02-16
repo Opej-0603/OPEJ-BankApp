@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact FinBank - Get In Touch</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #5B21B6;
+            --secondary: #7C3AED;
+            --accent: #06B6D4;
+            --dark: #1F2937;
+            --light: #F9FAFB;
+            --border: #E5E7EB;
+            --success: #10B981;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            color: var(--dark);
+        }
+
+        .navbar {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            padding: 1rem 0;
+            box-shadow: 0 2px 8px rgba(91, 33, 182, 0.1);
+        }
+
+        .navbar-brand {
+            font-weight: 700;
+            font-size: 1.5rem;
+            color: white !important;
+        }
+
+        .nav-link {
+            color: rgba(255, 255, 255, 0.9) !important;
+        }
+
+        .page-header {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            color: white;
+            padding: 60px 0;
+            text-align: center;
+        }
+
+        .page-header h1 {
+            font-weight: 800;
+            font-size: 2.5rem;
+        }
+
+        .contact-info-card {
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 1rem;
+            padding: 2rem;
+            text-align: center;
+            transition: all 0.3s;
+        }
+
+        .contact-info-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 16px rgba(91, 33, 182, 0.1);
+        }
+
+        .contact-icon {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+        }
+
+        .contact-info-card h5 {
+            color: var(--primary);
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+
+        .contact-info-card p {
+            color: #6B7280;
+            margin: 0;
+        }
+
+        .form-label {
+            color: var(--primary);
+            font-weight: 600;
+            margin-top: 1rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .form-control,
+        .form-select,
+        textarea {
+            border: 1px solid var(--border);
+            border-radius: 0.5rem;
+            padding: 0.75rem;
+            font-size: 1rem;
+        }
+
+        .form-control:focus,
+        .form-select:focus,
+        textarea:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(91, 33, 182, 0.1);
+        }
+
+        .btn-submit {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            color: white;
+            border: none;
+            padding: 0.75rem 2rem;
+            font-weight: 600;
+            border-radius: 0.5rem;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .btn-submit:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(91, 33, 182, 0.3);
+        }
+
+        .success-message {
+            background-color: rgba(16, 185, 129, 0.1);
+            color: var(--success);
+            padding: 1rem;
+            border-radius: 0.5rem;
+            margin-bottom: 1.5rem;
+            border-left: 4px solid var(--success);
+            display: none;
+        }
+
+        .map-container {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            height: 300px;
+            border-radius: 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 3rem;
+            margin: 2rem 0;
+        }
+
+        footer {
+            background-color: var(--dark);
+            color: white;
+            padding: 3rem 0 1rem;
+            margin-top: 4rem;
+        }
+
+        .divider {
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            margin: 2rem 0;
+        }
+
+        .nav-link-custom {
+            background-color: var(--accent);
+            color: white !important;
+            padding: 0.5rem 1rem !important;
+            border-radius: 0.5rem;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-dark sticky-top">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">💳 FinBank</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
+                    <li class="nav-item"><a class="nav-link" href="services.html">Services</a></li>
+                    <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+                    <li class="nav-item"><a class="nav-link nav-link-custom" href="login.html">Login</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Page Header -->
+    <div class="page-header">
+        <div class="container">
+            <h1>Contact Us</h1>
+            <p class="lead mb-0">We'd love to hear from you</p>
+        </div>
+    </div>
+
+    <!-- Contact Information -->
+    <section style="padding: 60px 0; background: var(--light);">
+        <div class="container">
+            <h2 style="color: var(--primary); font-weight: 800; text-align: center; margin-bottom: 3rem;">Get In Touch</h2>
+            <div class="row g-4 mb-5">
+                <div class="col-md-3">
+                    <div class="contact-info-card">
+                        <div class="contact-icon">📞</div>
+                        <h5>Phone</h5>
+                        <p>+1-800-FINBANK</p>
+                        <p style="font-size: 0.9rem; opacity: 0.7;">Monday - Friday, 9am - 6pm</p>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="contact-info-card">
+                        <div class="contact-icon">✉️</div>
+                        <h5>Email</h5>
+                        <p>support@finbank.com</p>
+                        <p style="font-size: 0.9rem; opacity: 0.7;">We respond within 24 hours</p>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="contact-info-card">
+                        <div class="contact-icon">📍</div>
+                        <h5>Headquarters</h5>
+                        <p>123 Finance Street</p>
+                        <p style="font-size: 0.9rem; opacity: 0.7;">San Francisco, CA 94105</p>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="contact-info-card">
+                        <div class="contact-icon">💬</div>
+                        <h5>Live Chat</h5>
+                        <p>Available 24/7</p>
+                        <p style="font-size: 0.9rem; opacity: 0.7;">Chat with our support team</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Form & Map -->
+    <section style="padding: 60px 0;">
+        <div class="container">
+            <div class="row g-5">
+                <div class="col-md-6">
+                    <h3 style="color: var(--primary); font-weight: 700; margin-bottom: 2rem;">Send us a Message</h3>
+                    <div class="success-message" id="successMessage">
+                        ✓ Thank you! Your message has been sent successfully. We'll get back to you soon.
+                    </div>
+                    <form id="contactForm">
+                        <div>
+                            <label class="form-label">Your Name *</label>
+                            <input type="text" class="form-control" id="name" placeholder="John Doe" required>
+                        </div>
+                        <div>
+                            <label class="form-label">Email Address *</label>
+                            <input type="email" class="form-control" id="email" placeholder="john@example.com" required>
+                        </div>
+                        <div>
+                            <label class="form-label">Phone Number</label>
+                            <input type="tel" class="form-control" id="phone" placeholder="+1 (555) 123-4567">
+                        </div>
+                        <div>
+                            <label class="form-label">Subject *</label>
+                            <select class="form-select" id="subject" required>
+                                <option value="">Select a subject</option>
+                                <option value="general">General Inquiry</option>
+                                <option value="support">Technical Support</option>
+                                <option value="billing">Billing Question</option>
+                                <option value="feedback">Feedback</option>
+                                <option value="partnership">Partnership</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="form-label">Message *</label>
+                            <textarea class="form-control" id="message" rows="5" placeholder="Tell us more..." required></textarea>
+                        </div>
+                        <button type="submit" class="btn-submit mt-3" style="width: 100%;">Send Message</button>
+                    </form>
+                </div>
+                <div class="col-md-6">
+                    <h3 style="color: var(--primary); font-weight: 700; margin-bottom: 2rem;">Our Locations</h3>
+                    <div class="map-container">
+                        🗺️
+                    </div>
+                    <div style="background: white; border: 1px solid var(--border); border-radius: 1rem; padding: 2rem;">
+                        <h5 style="color: var(--primary); font-weight: 700; margin-bottom: 1rem;">Headquarters</h5>
+                        <p><strong>FinBank International</strong></p>
+                        <p>123 Finance Street<br>San Francisco, CA 94105<br>United States</p>
+                        <hr>
+                        <h5 style="color: var(--primary); font-weight: 700; margin-bottom: 1rem; margin-top: 1rem;">Regional Office</h5>
+                        <p><strong>FinBank Europe</strong></p>
+                        <p>45 Banking Lane<br>London, UK EC1A 1AA<br>United Kingdom</p>
+                        <hr>
+                        <h5 style="color: var(--primary); font-weight: 700; margin-bottom: 1rem; margin-top: 1rem;">Asia Pacific</h5>
+                        <p><strong>FinBank Asia</strong></p>
+                        <p>789 Economic Road<br>Singapore 018957<br>Singapore</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section style="padding: 60px 0; background: var(--light);">
+        <div class="container">
+            <h2 style="color: var(--primary); font-weight: 800; text-align: center; margin-bottom: 3rem;">Frequently Asked Questions</h2>
+            <div class="row">
+                <div class="col-md-8 mx-auto">
+                    <div class="accordion" id="faqAccordion">
+                        <div class="accordion-item border-0 mb-3" style="background: white; border: 1px solid var(--border) !important; border-radius: 0.5rem;">
+                            <h2 class="accordion-header">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq1" style="color: var(--primary); font-weight: 600;">
+                                    What are your support hours?
+                                </button>
+                            </h2>
+                            <div id="faq1" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                                <div class="accordion-body">
+                                    Our support team is available 24/7/365 to assist you. You can reach us via phone, email, or live chat at any time.
+                                </div>
+                            </div>
+                        </div>
+                        <div class="accordion-item border-0 mb-3" style="background: white; border: 1px solid var(--border) !important; border-radius: 0.5rem;">
+                            <h2 class="accordion-header">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq2" style="color: var(--primary); font-weight: 600;">
+                                    How long does it take to get a response?
+                                </button>
+                            </h2>
+                            <div id="faq2" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                                <div class="accordion-body">
+                                    We typically respond to emails within 24 hours. Urgent inquiries via phone are answered immediately during business hours.
+                                </div>
+                            </div>
+                        </div>
+                        <div class="accordion-item border-0 mb-3" style="background: white; border: 1px solid var(--border) !important; border-radius: 0.5rem;">
+                            <h2 class="accordion-header">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq3" style="color: var(--primary); font-weight: 600;">
+                                    Can I schedule a call with a specialist?
+                                </button>
+                            </h2>
+                            <div id="faq3" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                                <div class="accordion-body">
+                                    Yes! Contact our support team and we can schedule a call at a time that works best for you. Our specialists are ready to help.
+                                </div>
+                            </div>
+                        </div>
+                        <div class="accordion-item border-0" style="background: white; border: 1px solid var(--border) !important; border-radius: 0.5rem;">
+                            <h2 class="accordion-header">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq4" style="color: var(--primary); font-weight: 600;">
+                                    What if my issue isn't resolved?
+                                </button>
+                            </h2>
+                            <div id="faq4" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                                <div class="accordion-body">
+                                    We're committed to resolving your issue. If your concern isn't resolved, you can escalate it to our management team for priority handling.
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="row mb-4">
+                <div class="col-md-4">
+                    <h6 style="font-weight: 700;">💳 FinBank</h6>
+                    <p>Modern banking for everyone</p>
+                </div>
+                <div class="col-md-2">
+                    <h6 style="font-weight: 700;">Quick Links</h6>
+                    <p><a href="about.html" style="color: var(--accent); text-decoration: none;">About</a></p>
+                    <p><a href="services.html" style="color: var(--accent); text-decoration: none;">Services</a></p>
+                    <p><a href="contact.html" style="color: var(--accent); text-decoration: none;">Contact</a></p>
+                </div>
+                <div class="col-md-2">
+                    <h6 style="font-weight: 700;">Support</h6>
+                    <p><a href="#" style="color: var(--accent); text-decoration: none;">Help Center</a></p>
+                    <p><a href="#" style="color: var(--accent); text-decoration: none;">Privacy</a></p>
+                    <p><a href="#" style="color: var(--accent); text-decoration: none;">Terms</a></p>
+                </div>
+                <div class="col-md-4">
+                    <h6 style="font-weight: 700;">Get In Touch</h6>
+                    <p>Email: support@finbank.com</p>
+                    <p>Phone: 1-800-FINBANK</p>
+                </div>
+            </div>
+            <div class="divider"></div>
+            <div class="text-center">
+                <p>&copy; 2024 FinBank. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        document.getElementById('contactForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const successMessage = document.getElementById('successMessage');
+            successMessage.style.display = 'block';
+            
+            // Reset form
+            this.reset();
+            
+            // Hide message after 5 seconds
+            setTimeout(() => {
+                successMessage.style.display = 'none';
+            }, 5000);
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About FinBank - Our Story</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #5B21B6;
+            --secondary: #7C3AED;
+            --accent: #06B6D4;
+            --dark: #1F2937;
+            --light: #F9FAFB;
+            --border: #E5E7EB;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            color: var(--dark);
+        }
+
+        .navbar {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            padding: 1rem 0;
+            box-shadow: 0 2px 8px rgba(91, 33, 182, 0.1);
+        }
+
+        .navbar-brand {
+            font-weight: 700;
+            font-size: 1.5rem;
+            color: white !important;
+        }
+
+        .nav-link {
+            color: rgba(255, 255, 255, 0.9) !important;
+            margin: 0 0.5rem;
+        }
+
+        .page-header {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            color: white;
+            padding: 60px 0;
+            text-align: center;
+        }
+
+        .page-header h1 {
+            font-weight: 800;
+            font-size: 2.5rem;
+            margin: 0;
+        }
+
+        .content-section {
+            padding: 60px 0;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .content-section h2 {
+            color: var(--primary);
+            font-weight: 800;
+            margin-bottom: 2rem;
+        }
+
+        .mission-card {
+            background: linear-gradient(135deg, rgba(91, 33, 182, 0.05) 0%, rgba(124, 58, 237, 0.05) 100%);
+            padding: 2rem;
+            border-radius: 1rem;
+            border-left: 4px solid var(--primary);
+            margin-bottom: 2rem;
+        }
+
+        .team-member {
+            text-align: center;
+            padding: 2rem;
+        }
+
+        .team-member-avatar {
+            width: 100px;
+            height: 100px;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            margin: 0 auto 1rem;
+        }
+
+        .team-member h5 {
+            color: var(--primary);
+            font-weight: 700;
+        }
+
+        .team-member p {
+            color: #6B7280;
+            margin: 0;
+        }
+
+        footer {
+            background-color: var(--dark);
+            color: white;
+            padding: 3rem 0 1rem;
+        }
+
+        .divider {
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            margin: 2rem 0;
+        }
+
+        .nav-link-custom {
+            background-color: var(--accent);
+            color: white !important;
+            padding: 0.5rem 1rem !important;
+            border-radius: 0.5rem;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-dark sticky-top">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">💳 FinBank</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
+                    <li class="nav-item"><a class="nav-link" href="services.html">Services</a></li>
+                    <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+                    <li class="nav-item"><a class="nav-link nav-link-custom" href="login.html">Login</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Page Header -->
+    <div class="page-header">
+        <div class="container">
+            <h1>About FinBank</h1>
+            <p class="lead mb-0">Our story and mission</p>
+        </div>
+    </div>
+
+    <!-- Our Story -->
+    <section class="content-section">
+        <div class="container">
+            <h2>Our Story</h2>
+            <div class="row align-items-center">
+                <div class="col-md-6">
+                    <p class="lead">FinBank was founded in 2018 with a mission to democratize banking. We believed that everyone deserved access to world-class financial services, regardless of their location or background.</p>
+                    <p>Starting as a small team of passionate fintech enthusiasts, we've grown into a global platform serving millions of users across 150+ countries. Our journey has been driven by innovation, customer feedback, and a commitment to financial inclusion.</p>
+                </div>
+                <div class="col-md-6">
+                    <div style="background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%); height: 300px; border-radius: 1rem; display: flex; align-items: center; justify-content: center; color: white; font-size: 4rem;">
+                        📈
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Our Mission -->
+    <section class="content-section">
+        <div class="container">
+            <h2>Our Mission</h2>
+            <div class="mission-card">
+                <h5 style="color: var(--primary); font-weight: 700;">Democratize Banking</h5>
+                <p>Make world-class financial services accessible to everyone, everywhere.</p>
+            </div>
+            <div class="mission-card">
+                <h5 style="color: var(--primary); font-weight: 700;">Drive Innovation</h5>
+                <p>Continuously develop cutting-edge solutions that make banking simpler and faster.</p>
+            </div>
+            <div class="mission-card">
+                <h5 style="color: var(--primary); font-weight: 700;">Build Trust</h5>
+                <p>Maintain the highest standards of security and transparency in all our operations.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Our Values -->
+    <section class="content-section">
+        <div class="container">
+            <h2>Our Core Values</h2>
+            <div class="row g-4">
+                <div class="col-md-3">
+                    <div style="text-align: center; padding: 2rem; background: var(--light); border-radius: 1rem;">
+                        <div style="font-size: 2.5rem; margin-bottom: 1rem;">🎯</div>
+                        <h5 style="color: var(--primary); font-weight: 700;">Customer First</h5>
+                        <p>We put our customers at the center of everything we do</p>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div style="text-align: center; padding: 2rem; background: var(--light); border-radius: 1rem;">
+                        <div style="font-size: 2.5rem; margin-bottom: 1rem;">💡</div>
+                        <h5 style="color: var(--primary); font-weight: 700;">Innovation</h5>
+                        <p>We embrace technology and creativity to solve problems</p>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div style="text-align: center; padding: 2rem; background: var(--light); border-radius: 1rem;">
+                        <div style="font-size: 2.5rem; margin-bottom: 1rem;">🤝</div>
+                        <h5 style="color: var(--primary); font-weight: 700;">Integrity</h5>
+                        <p>We conduct business with honesty and transparency</p>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div style="text-align: center; padding: 2rem; background: var(--light); border-radius: 1rem;">
+                        <div style="font-size: 2.5rem; margin-bottom: 1rem;">🚀</div>
+                        <h5 style="color: var(--primary); font-weight: 700;">Excellence</h5>
+                        <p>We strive for the highest quality in our work</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Leadership Team -->
+    <section class="content-section">
+        <div class="container">
+            <h2>Our Leadership Team</h2>
+            <div class="row g-4">
+                <div class="col-md-3">
+                    <div class="team-member">
+                        <div class="team-member-avatar">👨‍💼</div>
+                        <h5>John Smith</h5>
+                        <p>CEO & Founder</p>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="team-member">
+                        <div class="team-member-avatar">👩‍💼</div>
+                        <h5>Sarah Johnson</h5>
+                        <p>CTO</p>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="team-member">
+                        <div class="team-member-avatar">👨‍💼</div>
+                        <h5>Michael Chen</h5>
+                        <p>CFO</p>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="team-member">
+                        <div class="team-member-avatar">👩‍💼</div>
+                        <h5>Emily Davis</h5>
+                        <p>COO</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="row mb-4">
+                <div class="col-md-4">
+                    <h6 style="font-weight: 700;">💳 FinBank</h6>
+                    <p>Modern banking for everyone</p>
+                </div>
+                <div class="col-md-2">
+                    <h6 style="font-weight: 700;">Quick Links</h6>
+                    <p><a href="about.html" style="color: var(--accent); text-decoration: none;">About</a></p>
+                    <p><a href="services.html" style="color: var(--accent); text-decoration: none;">Services</a></p>
+                    <p><a href="contact.html" style="color: var(--accent); text-decoration: none;">Contact</a></p>
+                </div>
+                <div class="col-md-2">
+                    <h6 style="font-weight: 700;">Support</h6>
+                    <p><a href="#" style="color: var(--accent); text-decoration: none;">Help Center</a></p>
+                    <p><a href="#" style="color: var(--accent); text-decoration: none;">Privacy</a></p>
+                    <p><a href="#" style="color: var(--accent); text-decoration: none;">Terms</a></p>
+                </div>
+                <div class="col-md-4">
+                    <h6 style="font-weight: 700;">Get In Touch</h6>
+                    <p>Email: support@finbank.com</p>
+                    <p>Phone: 1-800-FINBANK</p>
+                </div>
+            </div>
+            <div class="divider"></div>
+            <div class="text-center">
+                <p>&copy; 2024 FinBank. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

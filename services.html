@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Services - FinBank</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #5B21B6;
+            --secondary: #7C3AED;
+            --accent: #06B6D4;
+            --dark: #1F2937;
+            --light: #F9FAFB;
+            --border: #E5E7EB;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            color: var(--dark);
+        }
+
+        .navbar {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            padding: 1rem 0;
+            box-shadow: 0 2px 8px rgba(91, 33, 182, 0.1);
+        }
+
+        .navbar-brand {
+            font-weight: 700;
+            font-size: 1.5rem;
+            color: white !important;
+        }
+
+        .nav-link {
+            color: rgba(255, 255, 255, 0.9) !important;
+        }
+
+        .page-header {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            color: white;
+            padding: 60px 0;
+            text-align: center;
+        }
+
+        .page-header h1 {
+            font-weight: 800;
+            font-size: 2.5rem;
+        }
+
+        .service-card {
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 1rem;
+            padding: 2rem;
+            text-align: center;
+            transition: all 0.3s;
+            height: 100%;
+        }
+
+        .service-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 24px rgba(91, 33, 182, 0.15);
+        }
+
+        .service-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .service-card h5 {
+            color: var(--primary);
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+
+        .service-card p {
+            color: #6B7280;
+            margin-bottom: 1.5rem;
+        }
+
+        .feature-list {
+            background: var(--light);
+            padding: 2rem;
+            border-radius: 1rem;
+            margin: 2rem 0;
+        }
+
+        .feature-item {
+            padding: 1rem 0;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .feature-item:last-child {
+            border-bottom: none;
+        }
+
+        .feature-item strong {
+            color: var(--primary);
+        }
+
+        .pricing-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 2rem 0;
+        }
+
+        .pricing-table th,
+        .pricing-table td {
+            padding: 1rem;
+            text-align: center;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .pricing-table th {
+            background: var(--light);
+            color: var(--primary);
+            font-weight: 700;
+        }
+
+        .pricing-table tr:hover {
+            background: rgba(91, 33, 182, 0.02);
+        }
+
+        footer {
+            background-color: var(--dark);
+            color: white;
+            padding: 3rem 0 1rem;
+            margin-top: 4rem;
+        }
+
+        .divider {
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            margin: 2rem 0;
+        }
+
+        .nav-link-custom {
+            background-color: var(--accent);
+            color: white !important;
+            padding: 0.5rem 1rem !important;
+            border-radius: 0.5rem;
+        }
+
+        .section-title {
+            color: var(--primary);
+            font-weight: 800;
+            margin: 3rem 0 2rem;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-dark sticky-top">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">💳 FinBank</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
+                    <li class="nav-item"><a class="nav-link" href="services.html">Services</a></li>
+                    <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+                    <li class="nav-item"><a class="nav-link nav-link-custom" href="login.html">Login</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Page Header -->
+    <div class="page-header">
+        <div class="container">
+            <h1>Our Services</h1>
+            <p class="lead mb-0">Everything you need for modern banking</p>
+        </div>
+    </div>
+
+    <!-- Services Grid -->
+    <section style="padding: 60px 0;">
+        <div class="container">
+            <div class="row g-4 mb-5">
+                <div class="col-md-4">
+                    <div class="service-card">
+                        <div class="service-icon">💳</div>
+                        <h5>Checking Accounts</h5>
+                        <p>Flexible checking accounts with no monthly fees and unlimited transactions</p>
+                        <ul class="text-start" style="color: #6B7280; list-style: none; padding: 0;">
+                            <li>✓ No minimum balance</li>
+                            <li>✓ Free debit card</li>
+                            <li>✓ Early direct deposit</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="service-card">
+                        <div class="service-icon">🏦</div>
+                        <h5>Savings Accounts</h5>
+                        <p>High-yield savings accounts to help you reach your financial goals</p>
+                        <ul class="text-start" style="color: #6B7280; list-style: none; padding: 0;">
+                            <li>✓ Competitive rates</li>
+                            <li>✓ Auto-save features</li>
+                            <li>✓ Goal tracking</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="service-card">
+                        <div class="service-icon">💸</div>
+                        <h5>Money Transfers</h5>
+                        <p>Send money instantly to anyone, anytime, anywhere globally</p>
+                        <ul class="text-start" style="color: #6B7280; list-style: none; padding: 0;">
+                            <li>✓ Instant delivery</li>
+                            <li>✓ Low fees</li>
+                            <li>✓ Exchange rates</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="row g-4 mb-5">
+                <div class="col-md-4">
+                    <div class="service-card">
+                        <div class="service-icon">📱</div>
+                        <h5>Bill Payments</h5>
+                        <p>Pay your bills quickly and securely from one dashboard</p>
+                        <ul class="text-start" style="color: #6B7280; list-style: none; padding: 0;">
+                            <li>✓ Auto-pay setup</li>
+                            <li>✓ Payment history</li>
+                            <li>✓ Reminders</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="service-card">
+                        <div class="service-icon">📸</div>
+                        <h5>Mobile Deposits</h5>
+                        <p>Deposit checks instantly using your phone camera</p>
+                        <ul class="text-start" style="color: #6B7280; list-style: none; padding: 0;">
+                            <li>✓ Instant credit</li>
+                            <li>✓ OCR technology</li>
+                            <li>✓ Secure upload</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="service-card">
+                        <div class="service-icon">💰</div>
+                        <h5>Investments</h5>
+                        <p>Grow your wealth with our investment tools and expert guidance</p>
+                        <ul class="text-start" style="color: #6B7280; list-style: none; padding: 0;">
+                            <li>✓ Diversified portfolio</li>
+                            <li>✓ Low fees</li>
+                            <li>✓ AI insights</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="row g-4">
+                <div class="col-md-4">
+                    <div class="service-card">
+                        <div class="service-icon">🔐</div>
+                        <h5>Credit Cards</h5>
+                        <p>Premium credit cards with amazing rewards and benefits</p>
+                        <ul class="text-start" style="color: #6B7280; list-style: none; padding: 0;">
+                            <li>✓ Cashback rewards</li>
+                            <li>✓ Travel benefits</li>
+                            <li>✓ 0% APR</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="service-card">
+                        <div class="service-icon">🎁</div>
+                        <h5>Loyalty Rewards</h5>
+                        <p>Earn points on every transaction and redeem exclusive rewards</p>
+                        <ul class="text-start" style="color: #6B7280; list-style: none; padding: 0;">
+                            <li>✓ Points accumulation</li>
+                            <li>✓ Premium tier</li>
+                            <li>✓ Partner perks</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="service-card">
+                        <div class="service-icon">🌍</div>
+                        <h5>Global Services</h5>
+                        <p>Access banking services across 150+ countries worldwide</p>
+                        <ul class="text-start" style="color: #6B7280; list-style: none; padding: 0;">
+                            <li>✓ Multi-currency</li>
+                            <li>✓ 24/7 access</li>
+                            <li>✓ Local support</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Airtime & Mobile -->
+    <section style="padding: 60px 0; background: var(--light);">
+        <div class="container">
+            <h2 class="section-title">Airtime & Mobile Services</h2>
+            <div class="row align-items-center">
+                <div class="col-md-6">
+                    <h5 style="color: var(--primary); font-weight: 700; margin-bottom: 1.5rem;">Buy Airtime Anytime</h5>
+                    <p>Purchase airtime for any network directly from your account with instant delivery.</p>
+                    <div class="feature-list">
+                        <div class="feature-item">
+                            <strong>✓ All Networks Supported</strong>
+                            <p>Top up for any mobile network instantly</p>
+                        </div>
+                        <div class="feature-item">
+                            <strong>✓ Competitive Rates</strong>
+                            <p>Get the best rates on airtime purchases</p>
+                        </div>
+                        <div class="feature-item">
+                            <strong>✓ Purchase History</strong>
+                            <p>Track all your airtime purchases easily</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div style="background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%); height: 300px; border-radius: 1rem; display: flex; align-items: center; justify-content: center; color: white; font-size: 4rem;">
+                        📲
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pricing -->
+    <section style="padding: 60px 0;">
+        <div class="container">
+            <h2 class="section-title">Transparent Pricing</h2>
+            <table class="pricing-table">
+                <thead>
+                    <tr>
+                        <th>Service</th>
+                        <th>Basic Fee</th>
+                        <th>Premium Feature</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Checking Account</strong></td>
+                        <td>$0/month</td>
+                        <td>Free</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Savings Account</strong></td>
+                        <td>$0/month</td>
+                        <td>4.5% APY</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Money Transfer</strong></td>
+                        <td>$1-3</td>
+                        <td>Local transfers free</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Bill Payment</strong></td>
+                        <td>$0</td>
+                        <td>Unlimited</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Mobile Deposit</strong></td>
+                        <td>$0</td>
+                        <td>Instant credit</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Credit Card</strong></td>
+                        <td>$0 annual</td>
+                        <td>Premium rewards</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="row mb-4">
+                <div class="col-md-4">
+                    <h6 style="font-weight: 700;">💳 FinBank</h6>
+                    <p>Modern banking for everyone</p>
+                </div>
+                <div class="col-md-2">
+                    <h6 style="font-weight: 700;">Quick Links</h6>
+                    <p><a href="about.html" style="color: var(--accent); text-decoration: none;">About</a></p>
+                    <p><a href="services.html" style="color: var(--accent); text-decoration: none;">Services</a></p>
+                    <p><a href="contact.html" style="color: var(--accent); text-decoration: none;">Contact</a></p>
+                </div>
+                <div class="col-md-2">
+                    <h6 style="font-weight: 700;">Support</h6>
+                    <p><a href="#" style="color: var(--accent); text-decoration: none;">Help Center</a></p>
+                    <p><a href="#" style="color: var(--accent); text-decoration: none;">Privacy</a></p>
+                    <p><a href="#" style="color: var(--accent); text-decoration: none;">Terms</a></p>
+                </div>
+                <div class="col-md-4">
+                    <h6 style="font-weight: 700;">Get In Touch</h6>
+                    <p>Email: support@finbank.com</p>
+                    <p>Phone: 1-800-FINBANK</p>
+                </div>
+            </div>
+            <div class="divider"></div>
+            <div class="text-center">
+                <p>&copy; 2024 FinBank. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

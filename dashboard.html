@@ -1,0 +1,841 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - FinBank</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #5B21B6;
+            --secondary: #7C3AED;
+            --accent: #06B6D4;
+            --dark: #1F2937;
+            --light: #F9FAFB;
+            --border: #E5E7EB;
+            --success: #10B981;
+            --warning: #F59E0B;
+            --danger: #EF4444;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            background-color: var(--light);
+        }
+
+        .sidebar {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            color: white;
+            min-height: 100vh;
+            padding: 1rem 0;
+            position: fixed;
+            width: 250px;
+            left: 0;
+            top: 0;
+            overflow-y: auto;
+        }
+
+        .sidebar-brand {
+            padding: 1.5rem;
+            font-weight: 700;
+            font-size: 1.25rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            margin-bottom: 1rem;
+        }
+
+        .sidebar-menu {
+            list-style: none;
+        }
+
+        .sidebar-menu li {
+            margin: 0;
+        }
+
+        .sidebar-menu a {
+            display: block;
+            color: rgba(255, 255, 255, 0.8);
+            text-decoration: none;
+            padding: 1rem 1.5rem;
+            border-left: 3px solid transparent;
+            transition: all 0.3s;
+        }
+
+        .sidebar-menu a:hover,
+        .sidebar-menu a.active {
+            background-color: rgba(255, 255, 255, 0.1);
+            color: white;
+            border-left-color: var(--accent);
+        }
+
+        .main-content {
+            margin-left: 250px;
+            padding: 2rem;
+        }
+
+        .topbar {
+            background: white;
+            padding: 1rem 2rem;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+            border-radius: 1rem;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+        }
+
+        .topbar h2 {
+            color: var(--primary);
+            font-weight: 700;
+            margin: 0;
+        }
+
+        .user-menu {
+            display: flex;
+            gap: 1rem;
+            align-items: center;
+        }
+
+        .user-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 700;
+        }
+
+        .logout-btn {
+            background-color: var(--danger);
+            color: white;
+            border: none;
+            padding: 0.5rem 1rem;
+            border-radius: 0.5rem;
+            cursor: pointer;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+
+        .logout-btn:hover {
+            background-color: #dc2626;
+        }
+
+        .page-section {
+            display: none;
+        }
+
+        .page-section.active {
+            display: block;
+        }
+
+        /* Balance Card */
+        .balance-card {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            color: white;
+            padding: 2rem;
+            border-radius: 1rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 8px 16px rgba(91, 33, 182, 0.2);
+        }
+
+        .balance-label {
+            opacity: 0.8;
+            font-size: 0.9rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .balance-amount {
+            font-size: 2.5rem;
+            font-weight: 800;
+            margin-bottom: 2rem;
+        }
+
+        .card-info {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.9rem;
+        }
+
+        /* Quick Actions */
+        .quick-actions {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .action-btn {
+            background: white;
+            border: 1px solid var(--border);
+            padding: 1rem;
+            border-radius: 1rem;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-decoration: none;
+            color: var(--dark);
+        }
+
+        .action-btn:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 16px rgba(91, 33, 182, 0.1);
+        }
+
+        .action-icon {
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .action-label {
+            font-weight: 600;
+            font-size: 0.9rem;
+            color: var(--primary);
+        }
+
+        /* Transactions Table */
+        .transactions-card {
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 1rem;
+            padding: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .transactions-card h4 {
+            color: var(--primary);
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+        }
+
+        .transaction-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .transaction-table th {
+            background-color: var(--light);
+            color: var(--primary);
+            font-weight: 700;
+            padding: 1rem;
+            text-align: left;
+            border-bottom: 2px solid var(--border);
+        }
+
+        .transaction-table td {
+            padding: 1rem;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .transaction-table tr:last-child td {
+            border-bottom: none;
+        }
+
+        .transaction-type {
+            font-weight: 600;
+            color: var(--dark);
+        }
+
+        .transaction-amount.credit {
+            color: var(--success);
+            font-weight: 700;
+        }
+
+        .transaction-amount.debit {
+            color: var(--danger);
+            font-weight: 700;
+        }
+
+        /* Forms */
+        .form-card {
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 1rem;
+            padding: 2rem;
+            max-width: 500px;
+            margin: 0 auto;
+        }
+
+        .form-card h3 {
+            color: var(--primary);
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+        }
+
+        .form-label {
+            color: var(--primary);
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            margin-top: 1rem;
+        }
+
+        .form-control,
+        .form-select {
+            border: 1px solid var(--border);
+            border-radius: 0.5rem;
+            padding: 0.75rem;
+            font-size: 1rem;
+        }
+
+        .form-control:focus,
+        .form-select:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(91, 33, 182, 0.1);
+        }
+
+        .submit-btn {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            color: white;
+            border: none;
+            padding: 0.75rem 2rem;
+            font-weight: 600;
+            border-radius: 0.5rem;
+            cursor: pointer;
+            margin-top: 1.5rem;
+            width: 100%;
+            transition: all 0.3s;
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(91, 33, 182, 0.3);
+        }
+
+        .success-message {
+            background-color: rgba(16, 185, 129, 0.1);
+            color: var(--success);
+            padding: 1rem;
+            border-radius: 0.5rem;
+            margin-bottom: 1.5rem;
+            border-left: 4px solid var(--success);
+            display: none;
+        }
+
+        /* Profile Card */
+        .profile-info {
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 1rem;
+            padding: 2rem;
+            max-width: 500px;
+            margin: 0 auto;
+        }
+
+        .profile-header {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .profile-avatar {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 2rem;
+            margin: 0 auto 1rem;
+        }
+
+        .profile-header h3 {
+            color: var(--primary);
+            font-weight: 700;
+        }
+
+        .profile-header p {
+            color: #6B7280;
+        }
+
+        .profile-detail {
+            padding: 1rem;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .profile-detail:last-child {
+            border-bottom: none;
+        }
+
+        .profile-detail strong {
+            color: var(--primary);
+        }
+
+        @media (max-width: 768px) {
+            .sidebar {
+                width: 0;
+                transform: translateX(-100%);
+                transition: transform 0.3s;
+                z-index: 1000;
+            }
+
+            .sidebar.show {
+                width: 250px;
+                transform: translateX(0);
+            }
+
+            .main-content {
+                margin-left: 0;
+            }
+
+            .quick-actions {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .transaction-table {
+                font-size: 0.85rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Sidebar -->
+    <div class="sidebar">
+        <div class="sidebar-brand">💳 FinBank</div>
+        <ul class="sidebar-menu">
+            <li><a href="#" class="menu-link active" data-page="overview">📊 Overview</a></li>
+            <li><a href="#" class="menu-link" data-page="transfer">💸 Transfer Money</a></li>
+            <li><a href="#" class="menu-link" data-page="airtime">📱 Buy Airtime</a></li>
+            <li><a href="#" class="menu-link" data-page="bills">💳 Pay Bills</a></li>
+            <li><a href="#" class="menu-link" data-page="profile">👤 Profile</a></li>
+        </ul>
+    </div>
+
+    <!-- Main Content -->
+    <div class="main-content">
+        <!-- Topbar -->
+        <div class="topbar">
+            <h2 id="pageTitle">Dashboard Overview</h2>
+            <div class="user-menu">
+                <div class="user-avatar" id="userAvatar">U</div>
+                <span id="userName">User</span>
+                <button class="logout-btn" onclick="logout()">Logout</button>
+            </div>
+        </div>
+
+        <!-- OVERVIEW PAGE -->
+        <div id="overview" class="page-section active">
+            <!-- Balance Card -->
+            <div class="balance-card">
+                <div class="balance-label">Account Balance</div>
+                <div class="balance-amount" id="displayBalance">$0.00</div>
+                <div class="card-info">
+                    <div>
+                        <div style="font-size: 0.8rem; opacity: 0.7;">Account Number</div>
+                        <div id="displayAccount">****0000</div>
+                    </div>
+                    <div>
+                        <div style="font-size: 0.8rem; opacity: 0.7;">Account Type</div>
+                        <div id="displayType">Checking</div>
+                    </div>
+                    <div>
+                        <div style="font-size: 0.8rem; opacity: 0.7;">Member Since</div>
+                        <div id="memberSince">2024</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Quick Actions -->
+            <div class="quick-actions">
+                <a href="#" class="action-btn" onclick="switchPage('transfer'); return false;">
+                    <div class="action-icon">💸</div>
+                    <div class="action-label">Transfer</div>
+                </a>
+                <a href="#" class="action-btn" onclick="switchPage('bills'); return false;">
+                    <div class="action-icon">💳</div>
+                    <div class="action-label">Pay Bills</div>
+                </a>
+                <a href="#" class="action-btn" onclick="switchPage('airtime'); return false;">
+                    <div class="action-icon">📱</div>
+                    <div class="action-label">Airtime</div>
+                </a>
+                <a href="#" class="action-btn" onclick="switchPage('profile'); return false;">
+                    <div class="action-icon">⚙️</div>
+                    <div class="action-label">Settings</div>
+                </a>
+            </div>
+
+            <!-- Recent Transactions -->
+            <div class="transactions-card">
+                <h4>Recent Transactions</h4>
+                <table class="transaction-table">
+                    <thead>
+                        <tr>
+                            <th>Date</th>
+                            <th>Description</th>
+                            <th>Type</th>
+                            <th>Amount</th>
+                        </tr>
+                    </thead>
+                    <tbody id="transactionsList">
+                        <tr>
+                            <td>2024-02-15</td>
+                            <td>Salary Deposit</td>
+                            <td><span class="transaction-type">Credit</span></td>
+                            <td class="transaction-amount credit">+$2,500.00</td>
+                        </tr>
+                        <tr>
+                            <td>2024-02-14</td>
+                            <td>Electricity Bill</td>
+                            <td><span class="transaction-type">Debit</span></td>
+                            <td class="transaction-amount debit">-$85.00</td>
+                        </tr>
+                        <tr>
+                            <td>2024-02-13</td>
+                            <td>ATM Withdrawal</td>
+                            <td><span class="transaction-type">Debit</span></td>
+                            <td class="transaction-amount debit">-$200.00</td>
+                        </tr>
+                        <tr>
+                            <td>2024-02-12</td>
+                            <td>Transfer to Savings</td>
+                            <td><span class="transaction-type">Transfer</span></td>
+                            <td class="transaction-amount debit">-$500.00</td>
+                        </tr>
+                        <tr>
+                            <td>2024-02-11</td>
+                            <td>Airtime Purchase</td>
+                            <td><span class="transaction-type">Debit</span></td>
+                            <td class="transaction-amount debit">-$50.00</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- TRANSFER PAGE -->
+        <div id="transfer" class="page-section">
+            <div class="form-card">
+                <h3>Transfer Money</h3>
+                <div class="success-message" id="transferSuccess">✓ Transfer successful!</div>
+                <form id="transferForm">
+                    <div>
+                        <label class="form-label">Recipient Name *</label>
+                        <input type="text" class="form-control" placeholder="John Smith" required>
+                    </div>
+                    <div>
+                        <label class="form-label">Recipient Account *</label>
+                        <input type="text" class="form-control" placeholder="****1234" required>
+                    </div>
+                    <div>
+                        <label class="form-label">Bank Name *</label>
+                        <input type="text" class="form-control" placeholder="FinBank" required>
+                    </div>
+                    <div>
+                        <label class="form-label">Amount *</label>
+                        <input type="number" class="form-control" placeholder="0.00" step="0.01" required>
+                    </div>
+                    <div>
+                        <label class="form-label">Description</label>
+                        <input type="text" class="form-control" placeholder="Reference (optional)">
+                    </div>
+                    <button type="submit" class="submit-btn">Send Money</button>
+                </form>
+            </div>
+        </div>
+
+        <!-- AIRTIME PAGE -->
+        <div id="airtime" class="page-section">
+            <div class="form-card">
+                <h3>Buy Airtime</h3>
+                <div class="success-message" id="airtimeSuccess">✓ Airtime purchased successfully!</div>
+                <form id="airtimeForm">
+                    <div>
+                        <label class="form-label">Mobile Network *</label>
+                        <select class="form-select" required>
+                            <option value="">Select Network</option>
+                            <option value="mtn">MTN</option>
+                            <option value="airtel">Airtel</option>
+                            <option value="glo">Glo</option>
+                            <option value="9mobile">9mobile</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="form-label">Phone Number *</label>
+                        <input type="tel" class="form-control" placeholder="+234 801 234 5678" required>
+                    </div>
+                    <div>
+                        <label class="form-label">Amount *</label>
+                        <select class="form-select" required>
+                            <option value="">Select Amount</option>
+                            <option value="100">₦100</option>
+                            <option value="200">₦200</option>
+                            <option value="500">₦500</option>
+                            <option value="1000">₦1,000</option>
+                            <option value="2000">₦2,000</option>
+                            <option value="5000">₦5,000</option>
+                        </select>
+                    </div>
+                    <button type="submit" class="submit-btn">Buy Airtime</button>
+                </form>
+            </div>
+        </div>
+
+        <!-- BILLS PAGE -->
+        <div id="bills" class="page-section">
+            <div class="form-card">
+                <h3>Pay Bills</h3>
+                <div class="success-message" id="billsSuccess">✓ Bill payment processed successfully!</div>
+                <form id="billsForm">
+                    <div>
+                        <label class="form-label">Bill Type *</label>
+                        <select class="form-select" required>
+                            <option value="">Select Bill</option>
+                            <option value="electricity">Electricity</option>
+                            <option value="water">Water</option>
+                            <option value="internet">Internet</option>
+                            <option value="cable">Cable TV</option>
+                            <option value="insurance">Insurance</option>
+                            <option value="mortgage">Mortgage</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="form-label">Biller Name/Reference *</label>
+                        <input type="text" class="form-control" placeholder="Reference Number" required>
+                    </div>
+                    <div>
+                        <label class="form-label">Amount *</label>
+                        <input type="number" class="form-control" placeholder="0.00" step="0.01" required>
+                    </div>
+                    <div>
+                        <label class="form-label">Due Date</label>
+                        <input type="date" class="form-control">
+                    </div>
+                    <div class="form-check mt-2">
+                        <input class="form-check-input" type="checkbox" id="autopay">
+                        <label class="form-check-label" for="autopay">
+                            Set up automatic payment
+                        </label>
+                    </div>
+                    <button type="submit" class="submit-btn">Pay Bill</button>
+                </form>
+            </div>
+        </div>
+
+        <!-- PROFILE PAGE -->
+        <div id="profile" class="page-section">
+            <div class="profile-info">
+                <div class="profile-header">
+                    <div class="profile-avatar" id="profileAvatar">U</div>
+                    <h3 id="profileName">User Name</h3>
+                    <p id="profileEmail">user@email.com</p>
+                </div>
+                <div class="profile-detail">
+                    <strong>Phone:</strong>
+                    <div id="profilePhone">+1 (000) 000-0000</div>
+                </div>
+                <div class="profile-detail">
+                    <strong>Account Number:</strong>
+                    <div id="profileAccount">****0000</div>
+                </div>
+                <div class="profile-detail">
+                    <strong>Account Type:</strong>
+                    <div id="profileAccountType">Checking</div>
+                </div>
+                <div class="profile-detail">
+                    <strong>Member Since:</strong>
+                    <div id="profileMemberSince">2024</div>
+                </div>
+                <div class="profile-detail">
+                    <strong>Account Status:</strong>
+                    <div style="color: var(--success); font-weight: 700;">✓ Active</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="banking-utils.js"></script>
+    <script>
+        // Check authentication
+        if (!BankingSystem.isLoggedIn()) {
+            window.location.href = 'login.html';
+        }
+
+        const session = BankingSystem.getSession();
+        const userData = BankingSystem.getCurrentUser();
+
+        // Display user info
+        document.getElementById('userName').textContent = userData.firstName + ' ' + userData.lastName;
+        document.getElementById('userAvatar').textContent = userData.firstName.charAt(0).toUpperCase();
+        
+        // Display balance and account info
+        document.getElementById('displayBalance').textContent = BankingSystem.formatCurrency(userData.balance);
+        document.getElementById('displayAccount').textContent = userData.accountNumber;
+        document.getElementById('displayType').textContent = 'Savings Account';
+
+        // Profile information
+        document.getElementById('profileName').textContent = userData.firstName + ' ' + userData.lastName;
+        document.getElementById('profileEmail').textContent = userData.email;
+        document.getElementById('profilePhone').textContent = userData.phone;
+        document.getElementById('profileAccount').textContent = userData.accountNumber;
+        document.getElementById('profileAccountType').textContent = 'Savings Account';
+        document.getElementById('profileAvatar').textContent = userData.firstName.charAt(0).toUpperCase();
+
+        // Display transactions
+        function loadTransactions() {
+            const transactions = BankingSystem.getUserTransactions(userData.email);
+            const tbody = document.querySelector('table tbody');
+            if (!tbody) return;
+            
+            tbody.innerHTML = '';
+            transactions.forEach(tx => {
+                const row = tbody.insertRow();
+                let type = tx.type;
+                let description = tx.description;
+                let amount = BankingSystem.formatCurrency(Math.abs(tx.amount));
+                let status = '<span style="color: var(--success); font-weight: 600;">✓ Completed</span>';
+                
+                row.innerHTML = `
+                    <td>${tx.reference}</td>
+                    <td>${description}</td>
+                    <td>${amount}</td>
+                    <td>${BankingSystem.formatDate(tx.timestamp)}</td>
+                    <td>${status}</td>
+                `;
+            });
+        }
+
+        // Menu navigation
+        document.querySelectorAll('.menu-link').forEach(link => {
+            link.addEventListener('click', (e) => {
+                e.preventDefault();
+                const page = link.dataset.page;
+                switchPage(page);
+                document.querySelectorAll('.menu-link').forEach(l => l.classList.remove('active'));
+                link.classList.add('active');
+            });
+        });
+
+        function switchPage(page) {
+            document.querySelectorAll('.page-section').forEach(section => {
+                section.classList.remove('active');
+            });
+            document.getElementById(page).classList.add('active');
+
+            const titles = {
+                overview: '📊 Dashboard Overview',
+                transfer: '💸 Transfer Money',
+                airtime: '📱 Buy Airtime',
+                bills: '💳 Pay Bills',
+                profile: '👤 My Profile'
+            };
+            document.getElementById('pageTitle').textContent = titles[page];
+            
+            if (page === 'overview') {
+                loadTransactions();
+            }
+        }
+
+        // Transfer form submission
+        document.getElementById('transferForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const recipientEmail = document.querySelector('#transferForm input[placeholder="recipient@email.com"]').value;
+            const amount = document.querySelector('#transferForm input[placeholder="0.00"]').value;
+            const description = document.querySelector('#transferForm input[placeholder="Payment reference"]').value;
+
+            const result = BankingSystem.transferMoney(userData.email, recipientEmail, amount, description);
+
+            if (result.success) {
+                // Update balance display
+                userData.balance = result.newBalance;
+                document.getElementById('displayBalance').textContent = BankingSystem.formatCurrency(userData.balance);
+                
+                document.getElementById('transferSuccess').style.display = 'block';
+                document.getElementById('transferSuccess').innerHTML = `✓ Transfer successful! Reference: ${result.reference}`;
+                e.target.reset();
+                setTimeout(() => {
+                    document.getElementById('transferSuccess').style.display = 'none';
+                }, 4000);
+            } else {
+                const errorAlert = document.getElementById('transferSuccess');
+                errorAlert.style.display = 'block';
+                errorAlert.style.color = 'var(--danger)';
+                errorAlert.innerHTML = '❌ ' + result.message;
+                setTimeout(() => {
+                    errorAlert.style.display = 'none';
+                    errorAlert.style.color = 'var(--success)';
+                }, 4000);
+            }
+        });
+
+        // Airtime form submission
+        document.getElementById('airtimeForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const phone = document.querySelector('#airtimeForm input[placeholder="Phone Number"]').value;
+            const provider = document.querySelector('#airtimeForm select').value;
+            const amount = document.querySelector('#airtimeForm input[placeholder="Amount"]').value;
+
+            const result = BankingSystem.buyAirtime(userData.email, phone, amount, provider);
+
+            if (result.success) {
+                userData.balance = result.newBalance;
+                document.getElementById('displayBalance').textContent = BankingSystem.formatCurrency(userData.balance);
+                
+                document.getElementById('airtimeSuccess').style.display = 'block';
+                document.getElementById('airtimeSuccess').innerHTML = `✓ Airtime purchase successful! Reference: ${result.reference}`;
+                e.target.reset();
+                setTimeout(() => {
+                    document.getElementById('airtimeSuccess').style.display = 'none';
+                }, 4000);
+            } else {
+                const errorAlert = document.getElementById('airtimeSuccess');
+                errorAlert.style.display = 'block';
+                errorAlert.style.color = 'var(--danger)';
+                errorAlert.innerHTML = '❌ ' + result.message;
+                setTimeout(() => {
+                    errorAlert.style.display = 'none';
+                    errorAlert.style.color = 'var(--success)';
+                }, 4000);
+            }
+        });
+
+        // Bills form submission
+        document.getElementById('billsForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const provider = document.querySelector('#billsForm input[placeholder="Provider Name"]').value;
+            const reference = document.querySelector('#billsForm input[placeholder="Reference Number"]').value;
+            const amount = document.querySelector('#billsForm input[placeholder="0.00"]').value;
+
+            const result = BankingSystem.payBill(userData.email, provider, amount, reference);
+
+            if (result.success) {
+                userData.balance = result.newBalance;
+                document.getElementById('displayBalance').textContent = BankingSystem.formatCurrency(userData.balance);
+                
+                document.getElementById('billsSuccess').style.display = 'block';
+                document.getElementById('billsSuccess').innerHTML = `✓ Bill payment successful! Reference: ${result.reference}`;
+                e.target.reset();
+                setTimeout(() => {
+                    document.getElementById('billsSuccess').style.display = 'none';
+                }, 4000);
+            } else {
+                const errorAlert = document.getElementById('billsSuccess');
+                errorAlert.style.display = 'block';
+                errorAlert.style.color = 'var(--danger)';
+                errorAlert.innerHTML = '❌ ' + result.message;
+                setTimeout(() => {
+                    errorAlert.style.display = 'none';
+                    errorAlert.style.color = 'var(--success)';
+                }, 4000);
+            }
+        });
+
+        function logout() {
+            BankingSystem.logout();
+        }
+
+        // Load transactions on page load
+        loadTransactions();
+    </script>
+</body>
+</html>
